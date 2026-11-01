@@ -4,7 +4,7 @@ import EfficiencyChart from './EfficiencyChart'
 import StatusBadge from './StatusBadge'
 import MachineAvatar from './MachineAv'
 import MetricCard from './MetricCard'
-import addMachine from './AddNewMachine'
+// import addMachine from './AddNewMachine'
 import useMetricData from './MetricCardData.jsx'
 
 
@@ -69,8 +69,55 @@ function Dashboard() {
   const [newMachineLocation, setNewMachineLocation] = useState('')
   const [localMachines, setLocalMachines] = useState(machines)
   const [notice, setNotice] = useState('')
+  // import addMachine from './AddNewMachine'
 const {data} = useMetricData()
 console.log(data)
+
+async function addMachine(e) {
+    e.preventDefault()
+   
+    
+    if (!newMachineName.trim() || !newMachineLocation.trim()) return
+    const item = {
+      id: `MCH-${String(localMachines.length + 1).padStart(3, '0')}`,
+      name: newMachineName.trim(),
+      category: 'General Equipment',
+      location: newMachineLocation.trim(),
+      status: 'Running',
+      temperature: 0,
+      vibration: 0,
+      efficiency: 100,
+      maintenance: 'Not scheduled',
+      initials: newMachineName.trim().split(/\s+/).map(word => word[0]).join('').slice(0, 2).toUpperCase(),
+      tone: 'blue',
+    }
+    try{
+
+    const response = await fetch("http://localhost:5000/api/machines",{
+      method : "POST" , 
+      headers : { "Content-Type": "application/json"},
+      body: JSON.stringify(item)
+    })
+    
+   if (!response.ok) {
+      throw new Error('Failed to add machine');
+    }
+
+
+    
+    setLocalMachines(prev => [item, ...prev])
+    setNewMachineName('')
+    setNewMachineLocation('')
+    setShowAddModal(false)
+    setNotice('Machine added to this demo dashboard.')
+    window.setTimeout(() => setNotice(''), 3000)
+     
+  }
+catch (error) {
+    console.error(error);
+    setNotice(error.message || 'Unable to add machine.');
+  }
+}
   
 const metricIcons = {
  TotalMachines : Factory,
