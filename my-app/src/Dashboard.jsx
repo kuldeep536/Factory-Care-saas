@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import StatusChart from './StatusChart'
 import EfficiencyChart from './EfficiencyChart'
 import StatusBadge from './StatusBadge'
@@ -26,6 +26,7 @@ const machines = [
   { id: 'MCH-005', name: 'Air Compressor AC-12', category: 'Compressor', location: 'Utility Room', status: 'Critical', temperature: 96, vibration: 7.2, efficiency: 42, maintenance: 'Overdue 3 days', initials: 'AC', tone: 'red' },
   { id: 'MCH-006', name: 'Packaging Unit P-08', category: 'Packaging', location: 'Packaging Zone', status: 'Running', temperature: 63, vibration: 2.1, efficiency: 88, maintenance: 'Nov 02, 2026', initials: 'PU', tone: 'cyan' },
 ]
+const API_URL = "https://factory-saas-backendd.onrender.com";
 
 const activityItems = [
   { title: 'Temperature threshold exceeded', detail: 'Air Compressor AC-12 · Utility Room', time: '10:42 AM', type: 'critical' },
@@ -71,7 +72,27 @@ function Dashboard() {
   const [notice, setNotice] = useState('')
   // import addMachine from './AddNewMachine'
 const {data} = useMetricData()
-console.log(data)
+     useEffect(() => {
+  async function fetchMachines() {
+    try {
+      const response = await fetch(
+        `${API_URL}/api/machines`
+      )
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch machines")
+      }
+
+      const data = await response.json()
+
+      setLocalMachines(data)
+    } catch (error) {
+      console.error("Error fetching machines:", error)
+    }
+  }
+
+  fetchMachines()
+}, [])
 
 async function addMachine(e) {
     e.preventDefault()
@@ -93,7 +114,7 @@ async function addMachine(e) {
     }
     try{
 
-    const response = await fetch("http://localhost:5000/api/machines",{
+    const response = await fetch(`${API_URL}/api/machines`,{
       method : "POST" , 
       headers : { "Content-Type": "application/json"},
       body: JSON.stringify(item)
