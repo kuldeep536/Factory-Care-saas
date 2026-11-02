@@ -7,7 +7,7 @@ export default function useMetricData (){
      useEffect(() => {
        const fetchData = async ()=>{
         try{
-            const response = await fetch("https://dummyjson.com/c/98b0-47f7-4c03-91a9"); 
+            const response = await fetch('https://dummyjson.com/c/98b0-47f7-4c03-91a9'); 
             const result = await response.json(); 
             setData(result); 
         }
