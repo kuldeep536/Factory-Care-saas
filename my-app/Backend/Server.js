@@ -5,7 +5,9 @@ const PORT = 5000 ;
 
 
 app.use(cors({
-      origin:"http://localhost:5173"
+      origin: ["http://localhost:5173",
+            "https://factorycare-saas-2026-ii2z5clt5-kuldeeps-projects-e7c89d61.vercel.app/"
+      ]
 }))
 // Middleware: allows Express to parse JSON request bodies
 app.use(express.json()); 
