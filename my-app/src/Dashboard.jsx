@@ -97,7 +97,7 @@ const {data} = useMetricData()
 async function addMachine(e) {
     e.preventDefault()
    
-    
+    console.log('Function running')
     if (!newMachineName.trim() || !newMachineLocation.trim()) return
     const item = {
       id: `MCH-${String(localMachines.length + 1).padStart(3, '0')}`,
@@ -113,15 +113,22 @@ async function addMachine(e) {
       tone: 'blue',
     }
     try{
-
+     console.log('Function reached here')
     const response = await fetch(`${API_URL}/api/machines`,{
       method : "POST" , 
       headers : { "Content-Type": "application/json"},
       body: JSON.stringify(item)
     })
     
+     console.log("3. Response received");
+        console.log("Status:", response.status);
+        console.log("Response OK:", response.ok);
+
+
    if (!response.ok) {
       throw new Error('Failed to add machine');
+    }else{
+      console.log('Run well')
     }
 
 

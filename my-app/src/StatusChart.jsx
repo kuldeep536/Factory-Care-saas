@@ -18,6 +18,7 @@ function StatusChart() {
           <div className="flex items-center gap-2.5"><span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }}/><span className="text-sm text-slate-600">{item.label}</span></div>
           <div className="flex items-center gap-3"><div className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-slate-100 sm:block"><div className="h-full rounded-full" style={{ width: `${item.percent}%`, backgroundColor: item.color }}/></div><span className="w-5 text-right text-sm font-bold text-slate-800">{item.count}</span></div>
         </div>)}
+        
       </div>
     </div>
   )
