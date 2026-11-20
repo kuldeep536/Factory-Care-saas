@@ -1,10 +1,14 @@
+console.log('Server file started')
+
 const express = require("express"); 
 const cors = require("cors");
 const { default: mongoose } = require("mongoose");
 const app = express(); 
 const PORT = 5000 ; 
 require('dotenv').config(); 
-const AddMachines = require('./Routes/AddMachines');
+const AddMachines = require("./Routes/AddMachines");
+
+console.log("ROUTER IMPORTED SUCCESSFULLY");
 
 
 app.use(cors({

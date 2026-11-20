@@ -26,7 +26,9 @@ const machines = [
   { id: 'MCH-005', name: 'Air Compressor AC-12', category: 'Compressor', location: 'Utility Room', status: 'Critical', temperature: 96, vibration: 7.2, efficiency: 42, maintenance: 'Overdue 3 days', initials: 'AC', tone: 'red' },
   { id: 'MCH-006', name: 'Packaging Unit P-08', category: 'Packaging', location: 'Packaging Zone', status: 'Running', temperature: 63, vibration: 2.1, efficiency: 88, maintenance: 'Nov 02, 2026', initials: 'PU', tone: 'cyan' },
 ]
-const API_URL = "https://factory-saas-backendd.onrender.com";
+const API_URL = import.meta.env.DEV
+  ? "http://localhost:5000"
+  : "https://factory-saas-backendd.onrender.com";
 
 const activityItems = [
   { title: 'Temperature threshold exceeded', detail: 'Air Compressor AC-12 · Utility Room', time: '10:42 AM', type: 'critical' },
@@ -133,7 +135,8 @@ async function addMachine(e) {
 
 
     
-    setLocalMachines(prev => [item, ...prev])
+    const savedMachine = await response.json();
+setLocalMachines(prev => [savedMachine, ...prev]);
     setNewMachineName('')
     setNewMachineLocation('')
     setShowAddModal(false)
