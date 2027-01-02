@@ -29,4 +29,4 @@ const AddMachinesSchema = new mongoose.Schema({
   }
 });
 
-module.exports = mongoose.model("Machine", AddMachinesSchema);
+module.exports = mongoose.model("Machines", AddMachinesSchema , "Machines");

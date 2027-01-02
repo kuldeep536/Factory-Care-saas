@@ -18,29 +18,18 @@ app.use(cors({
 }))
 // Middleware: allows Express to parse JSON request bodies
 app.use(express.json());
-app.use(AddMachines); 
-
+app.use("/api", AddMachines);
 
 
 app.get("/",(req,res)=>{
     res.send("App runnig")
 })
 
-// app.post("/api/machines",(req,res)=>{
-//       const {name , location} = req.body
-//       if(!name || !location){
-//             return res.status(400).json({
-//                   msg : "Invalid input "
-//             })
-//       }
-
-//       return res.status(200).json({
-//             msg : 'Machine added'
-//       })
-// })
+      
 
 mongoose.connect(process.env.MONGO_URI).then(()=>{
       console.log('MongoDb connected')
+      console.log("Database:", mongoose.connection.name);
       app.listen(process.env.PORT || PORT,()=>{
       console.log(`Server running at http://localhost:${PORT}`);
 }); 

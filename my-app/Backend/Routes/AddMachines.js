@@ -6,7 +6,7 @@ let router = express.Router();
 const Machine = require("../Models/AddMachinesSchema");
 
 
-router.get("/api/machines/test", (req, res) => {
+router.get("/machines", (req, res) => {
     console.log("GET request reached router!");
 
     res.status(200).json({
@@ -15,7 +15,7 @@ router.get("/api/machines/test", (req, res) => {
 });
 
 // 
-router.post("/api/machines", async (req, res) => {
+router.post("/machines", async (req, res) => {
     console.log("POST request reached!");
     console.log("Received data:", req.body);
 
